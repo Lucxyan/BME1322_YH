@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="医疗资格预筛 Agent 架构图">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#355d89"/></marker>
+    <marker id="feedback-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a86b12"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #182b40; }
+      .title { font-size: 25px; font-weight: 700; }
+      .box { fill: #eef5fc; stroke: #355d89; stroke-width: 2; rx: 12; }
+      .decision { fill: #fff4dd; stroke: #a86b12; stroke-width: 2; rx: 12; }
+      .source { fill: #e9f8ef; stroke: #36805a; stroke-width: 2; rx: 12; }
+      .label { font-size: 17px; font-weight: 600; text-anchor: middle; }
+      .small { font-size: 14px; text-anchor: middle; }
+      .line { stroke: #355d89; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .feedback { stroke: #a86b12; stroke-width: 3; fill: none; marker-end: url(#feedback-arrow); }
+      .feedback-label { font-size: 14px; text-anchor: middle; fill: #8c540b; font-weight: 600; }
+      .dash { stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="500" fill="white"/>
+  <text x="55" y="45" class="title">医疗资格预筛 Agent：证据覆盖与待复核</text>
+  <rect x="25" y="100" width="160" height="86" class="box"/><text x="105" y="136" class="label">方案条款</text><text x="105" y="162" class="small">入组 / 排除条件</text>
+  <rect x="220" y="100" width="160" height="86" class="box"/><text x="300" y="136" class="label">条件拆解</text><text x="300" y="162" class="small">概念与时间窗</text>
+  <rect x="415" y="100" width="160" height="86" class="box"/><text x="495" y="136" class="label">按需选工具</text><text x="495" y="162" class="small">只读 SQL / 映射</text>
+  <rect x="610" y="100" width="160" height="86" class="box"/><text x="690" y="136" class="label">证据账本</text><text x="690" y="162" class="small">来源 / 时间 / 值</text>
+  <rect x="805" y="100" width="160" height="86" class="decision"/><text x="885" y="136" class="label">覆盖检查</text><text x="885" y="162" class="small">已查够证据？</text>
+  <rect x="1000" y="100" width="170" height="86" class="box"/><text x="1085" y="135" class="label">裁决或复核</text><text x="1085" y="162" class="small">逐条依据输出</text>
+  <path d="M185 143 H215" class="line"/>
+  <path d="M380 143 H410" class="line"/>
+  <path d="M575 143 H605" class="line"/>
+  <path d="M770 143 H800" class="line"/>
+  <path d="M965 143 H995" class="line"/>
+  <path d="M885 186 V255 H545 V188" class="feedback"/>
+  <text x="710" y="242" class="feedback-label">覆盖不足且可补查：回退检索 ↑</text>
+  <rect x="415" y="310" width="160" height="73" class="source"/><text x="495" y="340" class="label">Synthea 病历</text><text x="495" y="363" class="small">患者级主实验</text>
+  <path d="M495 310 V195" class="line"/>
+  <rect x="805" y="310" width="365" height="73" class="source"/><text x="987" y="340" class="label">CAB 五子集：辅助评测</text><text x="987" y="363" class="small">查询 / 计算 / 拒答，不作入组标签</text>
+  <path d="M805 347 H700 V187" class="line dash"/>
+  <text x="600" y="460" class="small">对照：固定 SQL 规则；同模型同工具但关闭覆盖检查的 Agent</text>
+</svg>
